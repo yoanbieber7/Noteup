@@ -11,6 +11,13 @@ Moteur 3D :
 - Les 4 voitures GLB sont incluses localement : comet.glb, vortex.glb, blaze.glb, phantom.glb.
 - ATTENTION : examples/jsm/loaders/GLTFLoader.js et examples/jsm/utils/BufferGeometryUtils.js sont absents de ce dépôt. Sans ces deux fichiers (version three@0.160.0), les voitures GLB ne se chargent pas et le jeu utilise automatiquement les modèles procéduraux de secours.
 
+Code (V13) :
+- Minimap : la route (statique) est dessinée une seule fois dans un canvas cache — seuls les points joueurs/rival sont redessinés.
+- Gestion de la perte de contexte WebGL (message + bouton recharger au lieu d'un écran figé).
+- Nettoyage des hitboxes orphelines à la suppression des objets 3D.
+- Suppression de l'allocation d'objet par image dans la boucle de physique.
+- Affichage des vies cohérent (cœurs pleins + vides) dès le départ de course.
+
 Rendu (V12) :
 - Ciel dégradé par région + brouillard assorti.
 - Réflexions PBR (environnement PMREM généré depuis le ciel) sur les carrosseries.
