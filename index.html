@@ -94,6 +94,8 @@ async function loadThreeWithTimeout(){
 }
 function boot3D(THREE,GLTFLoaderClass=null){
 setLoad(12,'Initialisation du moteur 3D…');
+let glOK=false;try{const probe=document.createElement('canvas');glOK=!!(probe.getContext('webgl2')||probe.getContext('experimental-webgl2'))}catch(e){}
+if(!glOK){showFatal('Ton navigateur ne fournit pas WebGL 2, obligatoire pour ce moteur (Three.js 0.160). Sur ordinateur : mets Chrome à jour et active « Accélération matérielle » dans les réglages système. Sur mobile : utilise Chrome ou Safari à jour.');return}
 const DEVICE_MOBILE=matchMedia('(max-width:760px)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const DEVICE_LOW=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
 const QUALITY_CAP=DEVICE_LOW?0.86:(DEVICE_MOBILE?1.00:1.22);let resolutionScale=QUALITY_CAP;
@@ -505,6 +507,6 @@ setLoad(22,'Génération du grand territoire…');buildScenery(selectedMap);setL
 let THREE=null,attempt=0;
 while(!THREE){attempt++;setLoad(6,attempt>1?'Moteur 3D injoignable · nouvelle tentative ('+attempt+')…':'Chargement du moteur 3D…');THREE=await loadThreeWithTimeout();if(!THREE){showFatal('Fichier three.module.js introuvable. Vérifie que tous les fichiers du ZIP sont bien installés.');throw new Error('Three.js local introuvable')}}
 let GLTFLoaderClass=null;try{const gltfModule=await import('./examples/jsm/loaders/GLTFLoader.js');GLTFLoaderClass=gltfModule.GLTFLoader}catch(err){console.warn('GLTFLoader indisponible : les voitures procédurales resteront disponibles.',err)}
-try{boot3D(THREE,GLTFLoaderClass)}catch(err){console.error('Erreur au démarrage Anime Rush 3D',err);showFatal('Le moteur 3D n’a pas pu démarrer (WebGL indisponible ou erreur). Active l’accélération matérielle puis recharge.')}
+try{boot3D(THREE,GLTFLoaderClass)}catch(err){console.error('Erreur au démarrage Anime Rush 3D',err);showFatal('Le moteur 3D n’a pas pu démarrer : '+(err&&err.message?err.message:'WebGL indisponible')+'. Active l’accélération matérielle puis recharge.')}
 </script>
 </body></html>
