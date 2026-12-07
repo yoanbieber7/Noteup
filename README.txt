@@ -46,3 +46,5 @@ V13 - optimisations : cache minimap, gestion de perte de contexte WebGL, zero al
 V14 - mode 2D de secours : si WebGL 2 est indisponible, un moteur pseudo-3D Canvas 2D integre demarre automatiquement (meme physique, memes pouvoirs, memes sauvegardes). Ajout des effets sonores WebAudio (moteur, pieces, impacts, pouvoirs), FOV de boost, pause automatique quand l'onglet passe en arriere-plan.
 
 V15 - polish visuel 2D : collines parallaxe, poteaux lumineux en bord de route, marquages de voies, particules d'impact, secousse d'ecran (2D et 3D), inclinaison de la voiture dans les virages, flammes de boost, lignes de vitesse et pieces animees.
+
+V16 - confort et finitions : carte, difficulte, mode et vehicule memorises entre les sessions (partages entre 3D et 2D), son du moteur coupe automatiquement en pause, ligne d'arrivee a damier et marqueur RECORD visibles sur la route en 2D, vignette d'alerte quand il ne reste qu'une vie, etincelles de pieces et de bouclier, etincelles 3D a chaque impact.
