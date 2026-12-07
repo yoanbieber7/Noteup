@@ -7,9 +7,15 @@ Installation :
 
 Moteur 3D :
 - Three.js 0.160.0 inclus localement (three.module.js).
-- GLTFLoader inclus localement avec BufferGeometryUtils.
-- Aucun CDN ou import réseau pour le moteur 3D ou le chargeur GLB.
+- Aucun CDN ou import réseau pour le moteur 3D.
 - Les 4 voitures GLB sont incluses localement : comet.glb, vortex.glb, blaze.glb, phantom.glb.
+- ATTENTION : examples/jsm/loaders/GLTFLoader.js et examples/jsm/utils/BufferGeometryUtils.js sont absents de ce dépôt. Sans ces deux fichiers (version three@0.160.0), les voitures GLB ne se chargent pas et le jeu utilise automatiquement les modèles procéduraux de secours.
+
+Rendu (V12) :
+- Ciel dégradé par région + brouillard assorti.
+- Réflexions PBR (environnement PMREM généré depuis le ciel) sur les carrosseries.
+- Ombres dynamiques qui suivent le joueur sur toute la piste (2048 px sur desktop).
+- Éclairage et ambiance (soleil/hémisphère) adaptés à chaque région.
 
 Le jeu n'a pas besoin d'Internet pour télécharger le moteur 3D, le chargeur ou les modèles.
 La connexion réseau reste nécessaire uniquement pour les fonctions en ligne/multijoueur si elles sont utilisées.
@@ -17,7 +23,7 @@ La connexion réseau reste nécessaire uniquement pour les fonctions en ligne/mu
 IMPORTANT : ne téléverse pas seulement index.html. Garde l'arborescence complète :
 index.html
 three.module.js
-examples/jsm/loaders/GLTFLoader.js
-examples/jsm/utils/BufferGeometryUtils.js
+examples/jsm/loaders/GLTFLoader.js (à ajouter — three@0.160.0)
+examples/jsm/utils/BufferGeometryUtils.js (à ajouter — three@0.160.0)
 comet.glb / vortex.glb / blaze.glb / phantom.glb
 \n\nV11 - diagnostic de démarrage :\nLe moteur et les modèles restent intégrés localement. Le message ne prétend plus qu’une connexion Internet est requise pour Three.js. Three.js 0.160 utilise WebGL 2 ; si le téléphone ou le navigateur ne fournit pas WebGL 2, le rendu 3D ne peut pas démarrer sur cet appareil avec cette version du moteur. Utiliser Chrome à jour et tester la prise en charge WebGL 2.\n
