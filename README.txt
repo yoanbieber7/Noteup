@@ -11,6 +11,11 @@ Moteur 3D :
 - Les 4 voitures GLB sont incluses localement : comet.glb, vortex.glb, blaze.glb, phantom.glb.
 - ATTENTION : examples/jsm/loaders/GLTFLoader.js et examples/jsm/utils/BufferGeometryUtils.js sont absents de ce dépôt. Sans ces deux fichiers (version three@0.160.0), les voitures GLB ne se chargent pas et le jeu utilise automatiquement les modèles procéduraux de secours.
 
+V14 – Mode 2D de secours + sons :
+- Si WebGL 2 est indisponible ou que le moteur 3D échoue, le jeu démarre automatiquement en MODE 2D (canvas) : même gameplay (trafic, pièces, obstacles, turbo, pouvoirs, records, régions). Aucune dépendance WebGL.
+- Effets sonores générés en WebAudio (moteur, pièces, impacts, pouvoirs, compte à rebours). Touche M pour couper le son.
+- Pause automatique quand l’onglet perd le focus.
+
 Code (V13) :
 - Minimap : la route (statique) est dessinée une seule fois dans un canvas cache — seuls les points joueurs/rival sont redessinés.
 - Gestion de la perte de contexte WebGL (message + bouton recharger au lieu d'un écran figé).
