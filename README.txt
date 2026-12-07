@@ -39,3 +39,10 @@ examples/jsm/loaders/GLTFLoader.js (à ajouter — three@0.160.0)
 examples/jsm/utils/BufferGeometryUtils.js (à ajouter — three@0.160.0)
 comet.glb / vortex.glb / blaze.glb / phantom.glb
 \n\nV11 - diagnostic de démarrage :\nLe moteur et les modèles restent intégrés localement. Le message ne prétend plus qu’une connexion Internet est requise pour Three.js. Three.js 0.160 utilise WebGL 2 ; si le téléphone ou le navigateur ne fournit pas WebGL 2, le rendu 3D ne peut pas démarrer sur cet appareil avec cette version du moteur. Utiliser Chrome à jour et tester la prise en charge WebGL 2.\n
+V12 - rendu ameliore : ciel degrade par region, reflexions PBR, ombres suivies, ambiance par region.
+
+V13 - optimisations : cache minimap, gestion de perte de contexte WebGL, zero allocation par frame.
+
+V14 - mode 2D de secours : si WebGL 2 est indisponible, un moteur pseudo-3D Canvas 2D integre demarre automatiquement (meme physique, memes pouvoirs, memes sauvegardes). Ajout des effets sonores WebAudio (moteur, pieces, impacts, pouvoirs), FOV de boost, pause automatique quand l'onglet passe en arriere-plan.
+
+V15 - polish visuel 2D : collines parallaxe, poteaux lumineux en bord de route, marquages de voies, particules d'impact, secousse d'ecran (2D et 3D), inclinaison de la voiture dans les virages, flammes de boost, lignes de vitesse et pieces animees.
